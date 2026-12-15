@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seu Nome | Portfólio & Currículo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFEA;
+      --text-main: #2A2523;
+      --text-muted: #786E69;
+      --accent: #C98A82;
+      --accent-soft: #F3E5E2;
+      --border: #EAE3DC;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; transition: all 0.25s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 248, 245, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    nav .logo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+
+    nav .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    nav ul li a:hover { color: var(--accent); }
+
+    /* ── LANG SWITCH ── */
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .lang-label.active { color: var(--accent); }
+
+    .switch-track {
+      width: 34px;
+      height: 18px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 50%;
+      transition: transform 0.25s ease;
+    }
+
+    body.lang-en .switch-knob { transform: translateX(16px); }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 7.5rem;
+      gap: 4rem;
+    }
+
+    .hero-text { flex: 1; max-width: 580px; }
+
+    .hero-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #9E5E56;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+      line-height: 1.75;
+    }
+
+    .hero-links { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: var(--text-main);
+      color: var(--surface);
+      border: 1px solid var(--text-main);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn.ghost {
+      background: var(--surface);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Moldura em Arco Feminina */
+    .hero-photo {
+      width: 290px;
+      height: 360px;
+      flex-shrink: 0;
+      border-radius: 150px 150px 24px 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      box-shadow: 0 20px 40px -15px rgba(42, 37, 35, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-grid p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.1rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(42, 37, 35, 0.02);
+    }
+
+    .stat .num {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 2.25rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      box-shadow: 0 4px 20px rgba(42, 37, 35, 0.02);
+    }
+
+    .exp-meta .period { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .exp-meta .company { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #9E5E56;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-top: 0.65rem;
+    }
+
+    .exp-content h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .exp-content ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .exp-content ul li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding-left: 1.15rem;
+      position: relative;
+    }
+    .exp-content ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .skill-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .skill-item .skill-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .skill-item .skill-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(42, 37, 35, 0.07);
+    }
+
+    .project-card .card-cover {
+      aspect-ratio: 16/10;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .project-card .card-body {
+      padding: 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .project-card h3 { font-size: 1.08rem; font-weight: 700; }
+    .project-card p { font-size: 0.88rem; color: var(--text-muted); flex: 1; line-height: 1.65; }
+
+    .card-footer {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .card-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card-link:hover { opacity: 0.75; }
+
+    /* ── CONTACT & FOOTER ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+
+    .contact-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+
+    .contact-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    footer {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      #hero { flex-direction: column-reverse; padding-top: 7rem; text-align: center; }
+      .hero-links { justify-content: center; }
+      .hero-photo { width: 220px; height: 270px; }
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.5rem; }
+      nav ul { display: none; }
+      .contact-card { padding: 2rem; }
+      .contact-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <nav>
+    <span class="logo">Seu Nome</span>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#about" data-i18n="nav.about">Sobre</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">Experiência</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Competências</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projetos</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contato</a></li>
+      </ul>
+
+      <div class="lang-switch" id="langSwitch" title="Trocar idioma / Switch language">
+        <span class="lang-label active" id="labelPT">PT</span>
+        <div class="switch-track"><div class="switch-knob"></div></div>
+        <span class="lang-label" id="labelEN">EN</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-text">
+        <span class="hero-pill" data-i18n="hero.eyebrow">Desenvolvimento de Sistemas · Game Design</span>
+        <h1>Olá, eu sou<br><em>Seu Nome</em>.</h1>
+        <p class="subtitle" data-i18n="hero.subtitle">Estudante de Análise e Desenvolvimento de Sistemas criando aplicações web, protótipos de jogos interativos e experiências digitais com propósito.</p>
+        <div class="hero-links">
+          <a class="btn" href="#contact" data-i18n="hero.cta">Vamos conversar</a>
+          <a class="btn ghost" href="https://github.com/SEU-USUARIO" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn ghost" href="https://linkedin.com/in/SEU-PERFIL" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <!-- Substitua o span abaixo por: <img src="sua-foto.jpg" alt="Sua Foto"> -->
+        <span>Sua Foto Aqui</span>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="about">
+      <span class="section-label" data-i18n="nav.about">Sobre mim</span>
+      <div class="about-grid">
+        <div>
+          <h2 data-i18n="about.heading">Tecnologia, design interativo e narrativa em harmonia.</h2>
+          <p data-i18n="about.p1">Atualmente atuo como estagiária na área de tecnologia enquanto curso Análise e Desenvolvimento de Sistemas (TADS). Tenho foco em desenvolvimento web, modelagem de sistemas e prototipagem de jogos em navegador com JavaScript, WebGL, Three.js e Pixi.js.</p>
+          <p data-i18n="about.p2">Além do código, dedico-me ao game design, escrita criativa e acessibilidade, incluindo estudos e prática em Língua Brasileira de Sinais (Libras).</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="num">3º</div>
+            <div class="label" data-i18n="about.stat1">Semestre em TADS / TSI</div>
+          </div>
+          <div class="stat">
+            <div class="num">4+</div>
+            <div class="label" data-i18n="about.stat2">Protótipos de jogos</div>
+          </div>
+          <div class="stat">
+            <div class="num">WebGL</div>
+            <div class="label" data-i18n="about.stat3">Three.js &amp; Pixi.js</div>
+          </div>
+          <div class="stat">
+            <div class="num">Libras</div>
+            <div class="label" data-i18n="about.stat4">Comunicação &amp; Inclusão</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA & FORMAÇÃO -->
+    <section id="experience">
+      <span class="section-label" data-i18n="nav.experience">Experiência &amp; Formação</span>
+      <h2 data-i18n="exp.heading">Trajetória</h2>
+
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-meta">
+            <p class="period" data-i18n="exp1.period">2026 — Presente</p>
+            <p class="company">Nome da Empresa</p>
+            <span class="badge" data-i18n="exp1.badge">Estágio</span>
+          </div>
+          <div class="exp-content">
+            <h3 data-i18n="exp1.title">Estagiária em Tecnologia / Desenvolvimento</h3>
+            <ul>
+              <li data-i18n="exp1.li1">Desenvolvimento e manutenção de funcionalidades web e automação de rotinas internas</li>
+              <li data-i18n="exp1.li2">Apoio na documentação técnica, testes e levantamento de requisitos de sistemas</li>
+              <li data-i18n="exp1.li3">Colaboração ágil com equipe multidisciplinar utilizando Git e boas práticas de código</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <p class="period">2025 — 2027</p>
+            <p class="company">Graduação em TI</p>
+            <span class="badge">TADS / TSI</span>
+          </div>
+          <div class="exp-content">
+            <h3 data-i18n="exp2.title">Tecnologia em Análise e Desenvolvimento de Sistemas</h3>
+            <ul>
+              <li data-i18n="exp2.li1">Projeto Integrador: modelagem UML completa e arquitetura de sistema de gestão universitária</li>
+              <li data-i18n="exp2.li2">Foco em Engenharia de Software, Banco de Dados, Desenvolvimento Web e Estruturas de Dados</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <span class="section-label" data-i18n="nav.skills">Competências</span>
+      <h2 data-i18n="skills.heading">Ferramentas &amp; Habilidades</h2>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-name">HTML5 · CSS3</div>
+          <div class="skill-sub">Design responsivo · UI/UX</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-sub">ES6+ · DOM · Web Audio API</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Three.js · Pixi.js</div>
+          <div class="skill-sub">Jogos 2D/3D · WebGL</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Engenharia de Software</div>
+          <div class="skill-sub">UML · Requisitos · Arquitetura</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Banco de Dados</div>
+          <div class="skill-sub">SQL · Modelagem Relacional</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Git &amp; GitHub</div>
+          <div class="skill-sub">Versionamento · GitHub Pages</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Game Design</div>
+          <div class="skill-sub">GDD · Pitch Decks · Narrativa</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Libras</div>
+          <div class="skill-sub">Língua Brasileira de Sinais</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projects">
+      <span class="section-label" data-i18n="nav.projects">Portfólio</span>
+      <h2 data-i18n="projects.heading">Projetos selecionados</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="card-cover">Dark Fantasy · 2.5D Action RPG</div>
+          <div class="card-body">
+            <h3>Celestial Graft</h3>
+            <p data-i18n="proj1.desc">Conceito e pitch deck completo de um RPG de ação 2.5D dark fantasy soulslike, com worldbuilding original, mecânicas de combate e direção de arte.</p>
+            <div class="card-footer">
+              <span class="tag">Game Design · Narrativa</span>
+              <a class="card-link" href="#" target="_blank">Ver detalhes ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-cover">Three.js · 3D WebGL Runner</div>
+          <div class="card-body">
+            <h3>Protótipos 3D &amp; Kart Web</h3>
+            <p data-i18n="proj2.desc">Jogos 3D autocontidos em HTML5 e Three.js com áudio sintético via Web Audio API, física arcade e pistas estilizadas.</p>
+            <div class="card-footer">
+              <span class="tag">Three.js · Web Audio</span>
+              <a class="card-link" href="https://github.com/SEU-USUARIO" target="_blank">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-cover">Pixi.js · 2D Side-Scroller</div>
+          <div class="card-body">
+            <h3>Paws &amp; Snoozes</h3>
+            <p data-i18n="proj3.desc">Jogo 2D side-scrolling runner desenvolvido em Pixi.js, focado em responsividade, ciclos de animação e gameplay casual.</p>
+            <div class="card-footer">
+              <span class="tag">Pixi.js · JavaScript</span>
+              <a class="card-link" href="https://github.com/SEU-USUARIO" target="_blank">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contact" style="border-bottom:none;">
+      <div class="contact-card">
+        <div>
+          <span class="section-label" data-i18n="nav.contact">Contato</span>
+          <h2 style="margin-bottom:0;" data-i18n="contact.heading">Vamos criar algo incrível juntas.</h2>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a>
+          <a href="https://linkedin.com/in/SEU-PERFIL" target="_blank" rel="noopener">linkedin.com/in/seu-perfil</a>
+          <a href="https://github.com/SEU-USUARIO" target="_blank" rel="noopener">github.com/seu-usuario</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <span>© 2026 Seu Nome</span>
+    <span data-i18n="footer.role">Desenvolvimento de Sistemas · São Paulo</span>
+  </footer>
+
+  <script>
+    const translations = {
+      pt: {
+        'nav.about': 'Sobre',
+        'nav.experience': 'Experiência',
+        'nav.skills': 'Competências',
+        'nav.projects': 'Projetos',
+        'nav.contact': 'Contato',
+        'hero.eyebrow': 'Desenvolvimento de Sistemas · Game Design',
+        'hero.subtitle': 'Estudante de Análise e Desenvolvimento de Sistemas criando aplicações web, protótipos de jogos interativos e experiências digitais com propósito.',
+        'hero.cta': 'Vamos conversar',
+        'about.heading': 'Tecnologia, design interativo e narrativa em harmonia.',
+        'about.p1': 'Atualmente atuo como estagiária na área de tecnologia enquanto curso Análise e Desenvolvimento de Sistemas (TADS). Tenho foco em desenvolvimento web, modelagem de sistemas e prototipagem de jogos em navegador com JavaScript, WebGL, Three.js e Pixi.js.',
+        'about.p2': 'Além do código, dedico-me ao game design, escrita criativa e acessibilidade, incluindo estudos e prática em Língua Brasileira de Sinais (Libras).',
+        'about.stat1': 'Semestre em TADS / TSI',
+        'about.stat2': 'Protótipos de jogos',
+        'about.stat3': 'Three.js & Pixi.js',
+        'about.stat4': 'Comunicação & Inclusão',
+        'exp.heading': 'Trajetória',
+        'exp1.period': '2026 — Presente',
+        'exp1.badge': 'Estágio',
+        'exp1.title': 'Estagiária em Tecnologia / Desenvolvimento',
+        'exp1.li1': 'Desenvolvimento e manutenção de funcionalidades web e automação de rotinas internas',
+        'exp1.li2': 'Apoio na documentação técnica, testes e levantamento de requisitos de sistemas',
+        'exp1.li3': 'Colaboração ágil com equipe multidisciplinar utilizando Git e boas práticas de código',
+        'exp2.title': 'Tecnologia em Análise e Desenvolvimento de Sistemas',
+        'exp2.li1': 'Projeto Integrador: modelagem UML completa e arquitetura de sistema de gestão universitária',
+        'exp2.li2': 'Foco em Engenharia de Software, Banco de Dados, Desenvolvimento Web e Estruturas de Dados',
+        'skills.heading': 'Ferramentas & Habilidades',
+        'projects.heading': 'Projetos selecionados',
+        'proj1.desc': 'Conceito e pitch deck completo de um RPG de ação 2.5D dark fantasy soulslike, com worldbuilding original, mecânicas de combate e direção de arte.',
+        'proj2.desc': 'Jogos 3D autocontidos em HTML5 e Three.js com áudio sintético via Web Audio API, física arcade e pistas estilizadas.',
+        'proj3.desc': 'Jogo 2D side-scrolling runner desenvolvido em Pixi.js, focado em responsividade, ciclos de animação e gameplay casual.',
+        'contact.heading': 'Vamos criar algo incrível juntas.',
+        'footer.role': 'Desenvolvimento de Sistemas · São Paulo'
+      },
+      en: {
+        'nav.about': 'About',
+        'nav.experience': 'Experience',
+        'nav.skills': 'Skills',
+        'nav.projects': 'Projects',
+        'nav.contact': 'Contact',
+        'hero.eyebrow': 'Systems Development · Game Design',
+        'hero.subtitle': 'Systems Analysis and Development student crafting web applications, interactive browser game prototypes, and purposeful digital experiences.',
+        'hero.cta': "Let's talk",
+        'about.heading': 'Technology, interactive design, and storytelling in harmony.',
+        'about.p1': 'Currently working as a tech intern while pursuing a degree in Systems Analysis and Development (TADS). Focused on web development, system modeling, and browser game prototyping with JavaScript, WebGL, Three.js, and Pixi.js.',
+        'about.p2': 'Beyond coding, I dedicate myself to game design, creative writing, and accessibility, including studying and practicing Brazilian Sign Language (Libras).',
+        'about.stat1': 'Semester in TADS / TSI',
+        'about.stat2': 'Game prototypes',
+        'about.stat3': 'Three.js & Pixi.js',
+        'about.stat4': 'Communication & Inclusion',
+        'exp.heading': 'Background',
+        'exp1.period': '2026 — Present',
+        'exp1.badge': 'Internship',
+        'exp1.title': 'Tech / Software Development Intern',
+        'exp1.li1': 'Developing and maintaining web features and internal workflow automations',
+        'exp1.li2': 'Supporting technical documentation, testing, and system requirements gathering',
+        'exp1.li3': 'Agile collaboration with cross-functional teams using Git and clean code practices',
+        'exp2.title': 'B.Tech in Systems Analysis and Development',
+        'exp2.li1': 'Capstone Project: full UML modeling and architecture for a university management system',
+        'exp2.li2': 'Focused on Software Engineering, Databases, Web Development, and Data Structures',
+        'skills.heading': 'Tools & Capabilities',
+        'projects.heading': 'Selected work',
+        'proj1.desc': 'Full concept and pitch deck for a 2.5D dark fantasy soulslike action RPG featuring original worldbuilding, combat mechanics, and art direction.',
+        'proj2.desc': 'Self-contained 3D browser games built with HTML5 and Three.js, featuring synthetic Web Audio API soundtracks and arcade physics.',
+        'proj3.desc': '2D side-scrolling runner built in Pixi.js, focused on responsive controls, sprite animation cycles, and casual gameplay.',
+        'contact.heading': "Let's create something meaningful together.",
+        'footer.role': 'Systems Development · São Paulo'
+      }
+    };
+
+    let currentLang = 'pt';
+    const switchBtn = document.getElementById('langSwitch');
+    const labelPT = document.getElementById('labelPT');
+    const labelEN = document.getElementById('labelEN');
+
+    switchBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'pt' ? 'en' : 'pt';
+      document.body.classList.toggle('lang-en', currentLang === 'en');
+      labelPT.classList.toggle('active', currentLang === 'pt');
+      labelEN.classList.toggle('active', currentLang === 'en');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
